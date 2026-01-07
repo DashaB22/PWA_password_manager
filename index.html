@@ -6,7 +6,6 @@
     <title>Password Manager PWA</title>
 
     <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-    <!-- <link rel="icon" href="favicon.ico"> -->
     <link rel="apple-touch-icon" href="icon-192.png">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#1976d2">
@@ -26,11 +25,13 @@
     <label>
         Длина пароля:
         <input id="length" type="number" value="12" min="6" max="32">
+        <button type="button" id="increaseLength">+</button>
+        <button type="button" id="decreaseLength">-</button>
     </label>
     <br><br>
 
-    <button onclick="generatePassword()">Сгенерировать пароль</button>
-    <button onclick="addPassword()">Сохранить</button>
+    <button id="generateBtn">Сгенерировать пароль</button>
+    <button id="saveBtn">Сохранить</button>
 </div>
 
 <hr>
@@ -40,7 +41,7 @@
     <div id="passwordList"></div>
 </div>
 
-<script src="app.js"></script>
+<script src="./app.js"></script>
 
 <script>
     if ('serviceWorker' in navigator) {

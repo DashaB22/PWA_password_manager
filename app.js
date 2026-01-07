@@ -75,4 +75,23 @@ function generatePassword() {
         result += chars[Math.floor(Math.random() * chars.length)];
     }
 
-    document.getElementById('password
+    document.getElementById('password').value = result;
+}
+
+// Кнопки + / - для изменения длины
+const lengthInput = document.getElementById('length');
+document.getElementById('increaseLength').addEventListener('click', () => {
+    let val = parseInt(lengthInput.value) || 12;
+    if (val < 32) lengthInput.value = val + 1;
+});
+document.getElementById('decreaseLength').addEventListener('click', () => {
+    let val = parseInt(lengthInput.value) || 12;
+    if (val > 6) lengthInput.value = val - 1;
+});
+
+// Навесим обработчики для кнопок
+document.getElementById('generateBtn').addEventListener('click', generatePassword);
+document.getElementById('saveBtn').addEventListener('click', addPassword);
+
+// Первичная отрисовка
+renderPasswords();
