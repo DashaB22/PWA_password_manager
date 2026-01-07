@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Manager PWA</title>
+
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <!-- <link rel="icon" href="favicon.ico"> -->
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1976d2">
+</head>
+<body>
+
+<h1>Password Manager</h1>
+
+<div>
+    <h3>Добавить пароль</h3>
+
+    <input id="url" placeholder="Сайт / URL"><br><br>
+    <input id="login" placeholder="Логин"><br><br>
+
+    <input id="password" type="password" placeholder="Пароль"><br><br>
+
+    <label>
+        Длина пароля:
+        <input id="length" type="number" value="12" min="6" max="32">
+    </label>
+    <br><br>
+
+    <button onclick="generatePassword()">Сгенерировать пароль</button>
+    <button onclick="addPassword()">Сохранить</button>
+</div>
+
+<hr>
+
+<div>
+    <h3>Сохранённые пароли</h3>
+    <div id="passwordList"></div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js');
+    }
+</script>
+
+</body>
+</html>
